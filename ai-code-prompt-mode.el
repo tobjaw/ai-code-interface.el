@@ -112,17 +112,17 @@ Only works when gptel package is installed, otherwise shows error message."
     (unwind-protect
         (progn
           (gptel-request question
-                         :buffer temp-buffer
-                         :stream nil
-                         :callback (lambda (response info)
-                                     (cond
-                                      ((stringp response)
-                                       (setq answer response))
-                                      ((eq response 'abort)
-                                       (setq error-info "Request aborted."))
-                                      (t
-                                       (setq error-info (or (plist-get info :status) "Unknown error"))))
-                                     (setq done t)))
+            :buffer temp-buffer
+            :stream nil
+            :callback (lambda (response info)
+                        (cond
+                         ((stringp response)
+                          (setq answer response))
+                         ((eq response 'abort)
+                          (setq error-info "Request aborted."))
+                         (t
+                          (setq error-info (or (plist-get info :status) "Unknown error"))))
+                        (setq done t)))
           ;; Block until 'done' is true or timeout is reached
           (while (not done)
             (when (> (- (float-time) start-time) 30) ;; timeout after 30 seconds
@@ -171,12 +171,12 @@ Returns the full prompt text with suffix for sending to AI."
                                 prompt-text) "\n"))
          (prompt-file (ai-code--get-ai-code-prompt-file-path)))
     (if prompt-file
-      (let ((buffer (ai-code--get-prompt-buffer prompt-file)))
-        (with-current-buffer buffer
-          (ai-code--append-prompt-to-buffer prompt-text)
-          (save-buffer)
-          (message "Prompt added to %s" prompt-file)
-          (ai-code--send-prompt full-prompt)))
+        (let ((buffer (ai-code--get-prompt-buffer prompt-file)))
+          (with-current-buffer buffer
+            (ai-code--append-prompt-to-buffer prompt-text)
+            (save-buffer)
+            (message "Prompt added to %s" prompt-file)
+            (ai-code--send-prompt full-prompt)))
       (ai-code--send-prompt full-prompt))))
 
 (defun ai-code--process-word-for-filepath (word git-root-truename)
