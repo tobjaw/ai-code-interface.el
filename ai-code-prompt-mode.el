@@ -245,7 +245,7 @@ The block is the text separated by blank lines. It trims leading/trailing whites
 
 ;;;###autoload
 (add-to-list 'auto-mode-alist
-             `(,(concat "/" (regexp-quote ai-code-prompt-file-name) "\'") . ai-code-prompt-mode))
+             `(,(regexp-quote ai-code-prompt-file-name) . ai-code-prompt-mode))
 
 (provide 'ai-code-prompt-mode)
 
